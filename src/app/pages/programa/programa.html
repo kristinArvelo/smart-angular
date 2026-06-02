@@ -1,0 +1,129 @@
+<div class="smart-layout">
+  <app-sidebar></app-sidebar>
+
+  <main class="smart-main">
+    <app-topbar></app-topbar>
+
+    <!-- CARGANDO -->
+    <div class="prog-loading" *ngIf="cargando">
+      <i class="bi bi-arrow-repeat prog-spinner"></i>
+      <p>Cargando programa...</p>
+    </div>
+
+    <!-- ERROR -->
+    <div class="prog-error" *ngIf="!cargando && error">
+      <i class="bi bi-exclamation-circle"></i>
+      <p>{{ error }}</p>
+      <button (click)="cargarConfig()">Reintentar</button>
+    </div>
+
+    <!-- CONTENIDO -->
+    <ng-container *ngIf="!cargando && !error && config">
+
+      <section class="smart-hero-card">
+        <div class="hero-flex">
+          <div>
+            <div class="hero-breadcrumb">
+              <i class="bi bi-grid"></i> Inicio
+              <i class="bi bi-chevron-right"></i>
+              <span>{{ config.nombre }}</span>
+            </div>
+            <h1>{{ config.nombre }}</h1>
+            <p class="hero-sub">{{ codigoPrograma }} — {{ config.descripcion }}</p>
+          </div>
+          <button class="favorite-btn" (click)="toggleFavorito()">
+            <i class="bi" [ngClass]="esFavorito ? 'bi-star-fill' : 'bi-star'"></i>
+          </button>
+        </div>
+      </section>
+
+      <section class="program-panel">
+
+        <div class="panel-toolbar">
+
+          <!-- FILTROS DINÁMICOS -->
+          <div class="filtros-wrap" *ngFor="let filtro of filtros">
+            <span class="filtro-label">{{ filtro.label }}:</span>
+            <div class="filtro-tabs">
+              <button
+                *ngFor="let op of filtro.opciones"
+                class="filtro-tab"
+                [class.active]="filtroActivo[filtro.campo] === op.valor"
+                (click)="cambiarFiltro(filtro.campo, op.valor)"
+              >{{ op.label }}</button>
+            </div>
+          </div>
+
+          <!-- BUSCADOR -->
+          <div class="search-wrap">
+            <i class="bi bi-search"></i>
+            <input
+              type="text"
+              placeholder="Buscar..."
+              [(ngModel)]="busqueda"
+              (input)="filtrar()"
+            >
+          </div>
+
+        </div>
+
+        <!-- TABLA DINÁMICA -->
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th *ngFor="let col of columnas">{{ col.label }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let registro of registrosFiltrados">
+                <td *ngFor="let col of columnas" [ngClass]="getCellClass(col, registro[col.campo])">
+
+                  <!-- SELECT -->
+                  <select
+                    *ngIf="col.tipo === 'select'"
+                    class="sel-select"
+                    [(ngModel)]="registro[col.campo]"
+                    (change)="onSelChange(registro)"
+                  >
+                    <option value="">—</option>
+                    <option *ngFor="let op of col.opciones" [value]="op">{{ op }}</option>
+                  </select>
+
+                  <!-- BADGE -->
+                  <span
+                    *ngIf="col.tipo === 'badge'"
+                    class="ipg-badge"
+                    [ngClass]="'ipg-' + (registro[col.campo] || '').toLowerCase()"
+                  >{{ registro[col.campo] }}</span>
+
+                  <!-- TEXTO NORMAL -->
+                  <span *ngIf="!col.tipo || col.tipo === 'texto'">
+                    {{ registro[col.campo] }}
+                  </span>
+
+                </td>
+              </tr>
+
+              <tr *ngIf="registrosFiltrados.length === 0">
+                <td [attr.colspan]="columnas.length" class="td-empty">
+                  <i class="bi bi-inbox"></i>
+                  No hay datos disponibles
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="panel-footer">
+          <span class="footer-total">
+            Total: <strong>{{ registrosFiltrados.length }}</strong> registros
+          </span>
+        </div>
+
+      </section>
+
+    </ng-container>
+
+  </main>
+</div>

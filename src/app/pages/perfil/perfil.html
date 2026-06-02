@@ -1,0 +1,136 @@
+<div class="smart-layout">
+  <app-sidebar></app-sidebar>
+
+  <main class="smart-main">
+    <app-topbar></app-topbar>
+
+    <section class="smart-hero-card">
+      <h1>Mi Perfil</h1>
+      <p class="hero-sub">Administra tu información personal</p>
+    </section>
+
+    <div class="perfil-container">
+
+      <!-- FOTO -->
+      <div class="perfil-avatar-card">
+        <div class="avatar-wrap" (click)="fileInput.click()">
+          <img *ngIf="imagenPreview" [src]="imagenPreview" class="avatar-img">
+          <div *ngIf="!imagenPreview" class="avatar-placeholder">
+            {{ inicial }}
+          </div>
+          <div class="avatar-overlay">
+            <i class="bi bi-camera-fill"></i>
+            <span>Cambiar foto</span>
+          </div>
+        </div>
+
+        <input
+          #fileInput
+          type="file"
+          accept="image/*"
+          style="display:none"
+          (change)="onFileChange($event)"
+        >
+
+        <h3>{{ form.nombre }}</h3>
+        <span class="perfil-tipo">{{ usuarioActivo?.tipo === 'A' ? 'Administrador' : 'Usuario' }}</span>
+
+        <button class="btn-remove-foto" *ngIf="imagenPreview" (click)="quitarFoto()">
+          <i class="bi bi-trash"></i> Quitar foto
+        </button>
+      </div>
+
+      <!-- FORMULARIO -->
+      <div class="perfil-form-card">
+
+        <div class="perfil-section">
+          <h4>Información personal</h4>
+
+          <div class="form-grid">
+            <div class="form-field">
+              <label>Nombre completo</label>
+              <div class="input-wrap">
+                <i class="bi bi-person"></i>
+                <input type="text" [(ngModel)]="form.nombre" placeholder="Tu nombre">
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label>Correo electrónico</label>
+              <div class="input-wrap">
+                <i class="bi bi-envelope"></i>
+                <input type="email" [(ngModel)]="form.correo" placeholder="Tu correo">
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label>Usuario</label>
+              <div class="input-wrap">
+                <i class="bi bi-at"></i>
+                <input type="text" [(ngModel)]="form.usuario_login" placeholder="Tu usuario" [disabled]="true">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="perfil-divider"></div>
+
+        <div class="perfil-section">
+          <h4>Cambiar contraseña</h4>
+          <p class="section-sub">Deja en blanco si no quieres cambiarla</p>
+
+          <div class="form-grid">
+            <div class="form-field">
+              <label>Nueva contraseña</label>
+              <div class="input-wrap">
+                <i class="bi bi-lock"></i>
+                <input
+                  [type]="mostrarClave ? 'text' : 'password'"
+                  [(ngModel)]="form.nuevaClave"
+                  placeholder="Nueva contraseña"
+                >
+                <button class="toggle-pass" (click)="mostrarClave = !mostrarClave">
+                  <i class="bi" [ngClass]="mostrarClave ? 'bi-eye-slash' : 'bi-eye'"></i>
+                </button>
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label>Confirmar contraseña</label>
+              <div class="input-wrap">
+                <i class="bi bi-lock-fill"></i>
+                <input
+                  [type]="mostrarClave ? 'text' : 'password'"
+                  [(ngModel)]="form.confirmarClave"
+                  placeholder="Confirmar contraseña"
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- MENSAJES -->
+        <div class="perfil-error" *ngIf="errorMsg">
+          <i class="bi bi-exclamation-circle-fill"></i>
+          {{ errorMsg }}
+        </div>
+
+        <div class="perfil-success" *ngIf="successMsg">
+          <i class="bi bi-check-circle-fill"></i>
+          {{ successMsg }}
+        </div>
+
+        <div class="perfil-actions">
+          <button class="btn-save" (click)="guardar()" [disabled]="guardando">
+            <i class="bi bi-floppy" *ngIf="!guardando"></i>
+            <i class="bi bi-arrow-repeat spinner" *ngIf="guardando"></i>
+            {{ guardando ? 'Guardando...' : 'Guardar cambios' }}
+          </button>
+        </div>
+
+      </div>
+
+    </div>
+
+  </main>
+</div>

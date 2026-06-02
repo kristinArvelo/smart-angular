@@ -1,0 +1,90 @@
+.smart-layout {
+  display: flex;
+  min-height: 100vh;
+  background: var(--bg-page);
+}
+
+.smart-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.smart-hero-card {
+  margin: 20px 20px 0;
+  background: linear-gradient(135deg, rgba(20,40,120,0.95), rgba(10,16,60,0.95));
+  color: white;
+  border-radius: 18px;
+  padding: 22px 28px;
+  border: 1px solid rgba(255,255,255,0.06);
+}
+
+body:not(.dark) .smart-hero-card {
+  background: linear-gradient(135deg, #1e3c72, #2a5298);
+  border: none;
+}
+
+.smart-hero-card h1 {
+  font-size: 28px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.smart-hero-card h2 {
+  font-size: 20px;
+  font-weight: 700;
+  margin: 0 0 16px;
+}
+
+.modules-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin: 20px;
+}
+
+.module-card {
+  width: 175px;
+  background: var(--bg-card);
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: var(--shadow);
+  transition: .25s;
+  cursor: pointer;
+  border: 1px solid var(--border);
+}
+
+body.dark .module-card {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.06);
+}
+
+.module-card:hover {
+  transform: translateY(-4px);
+  background: var(--bg-hover);
+}
+
+body.dark .module-card:hover {
+  background: rgba(255,255,255,0.08);
+}
+
+.module-card i {
+  font-size: 32px;
+  color: var(--icon-color);
+  margin-bottom: 14px;
+  display: block;
+}
+
+.module-card h3 {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0;
+  line-height: 1.3;
+}
+
+.breadcrumb {
+  margin-top: 8px;
+  opacity: .8;
+  font-size: 13px;
+}

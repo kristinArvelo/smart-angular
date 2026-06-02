@@ -1,0 +1,51 @@
+<div class="smart-layout">
+  <app-sidebar></app-sidebar>
+
+  <main class="smart-main">
+    <app-topbar></app-topbar>
+
+    <section class="smart-hero-card">
+      <h1>{{ nombreMenu }}</h1>
+      <p class="breadcrumb">{{ breadcrumb.join(' > ') }}</p>
+    </section>
+
+    <!-- SUBMENÚS -->
+    <section class="modules-grid" *ngIf="subMenus.length > 0">
+      <div
+        class="module-card"
+        *ngFor="let sub of subMenus"
+        (click)="abrirSubMenu(sub)"
+      >
+        <i class="bi bi-{{ sub.icono || 'grid' }}"></i>
+        <h3>{{ sub.nombre }}</h3>
+      </div>
+    </section>
+
+    <!-- PROGRAMAS DISPONIBLES -->
+    <section class="programas-section" *ngIf="programas.length > 0">
+      <div class="programas-header">
+        <h2>Programas disponibles</h2>
+        <p>Acceso directo a los programas de este menú</p>
+      </div>
+      <div class="programas-list">
+        <div
+          class="programa-item"
+          *ngFor="let p of programas"
+          (click)="abrirPrograma(p)"
+        >
+          <div class="programa-icon">
+            <i class="bi bi-{{ p.icono || 'file-earmark-text' }}"></i>
+          </div>
+          <div class="programa-info">
+            <strong>{{ p.nombre }}</strong>
+            <span>{{ p.descripcion || p.sigla }}</span>
+          </div>
+          <div class="programa-action">
+            Abrir <i class="bi bi-arrow-right-circle"></i>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>

@@ -1,0 +1,54 @@
+<div class="smart-layout">
+
+  <app-sidebar></app-sidebar>
+
+  <main class="smart-main">
+
+    <app-topbar></app-topbar>
+
+    <section class="smart-hero-card">
+      <h1>Bienvenido Smart</h1>
+    </section>
+
+    <section class="modules-grid">
+      <div
+        class="module-card"
+        *ngFor="let modulo of modulos"
+        (click)="abrirModulo(modulo)"
+      >
+        <i class="bi bi-{{ modulo.icono }}"></i>
+        <h3>{{ modulo.nombre }}</h3>
+      </div>
+    </section>
+
+    <section class="smart-hero-card" id="recientes">
+      <h2>Recientes</h2>
+      <div class="modules-grid">
+        <div
+          class="module-card"
+          *ngFor="let item of recientes"
+          (click)="abrirReciente(item)"
+        >
+          <i class="bi bi-clock-history"></i>
+          <h3>{{ item.nombre }}</h3>
+        </div>
+      </div>
+    </section>
+
+    <section class="smart-hero-card">
+      <h2>Favoritos</h2>
+      <div class="modules-grid">
+        <div
+          class="module-card"
+          *ngFor="let item of favoritos"
+          (click)="abrirReciente(item)"
+        >
+          <i class="bi bi-star-fill"></i>
+          <h3>{{ item.nombre }}</h3>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+</div>

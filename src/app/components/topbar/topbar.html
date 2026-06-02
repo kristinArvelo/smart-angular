@@ -1,0 +1,102 @@
+<header class="smart-topbar">
+
+  <div class="topbar-left">
+
+    <button class="back-btn" (click)="volver()">
+      <i class="bi bi-arrow-left"></i>
+    </button>
+
+    <div class="search-box">
+      <div class="search-input-wrap">
+        <i class="bi bi-search search-icon"></i>
+        <input
+          type="text"
+          placeholder="Buscar módulo, menú o programa..."
+          [(ngModel)]="busqueda"
+          (input)="buscar()"
+        >
+        <!-- BOTÓN MICRÓFONO -->
+        <button
+          *ngIf="vozDisponible"
+          class="mic-btn"
+          [class.escuchando]="escuchando"
+          (click)="toggleVoz()"
+          [title]="escuchando ? 'Detener' : 'Buscar por voz'"
+        >
+          <i class="bi" [ngClass]="escuchando ? 'bi-stop-circle-fill' : 'bi-mic-fill'"></i>
+        </button>
+      </div>
+
+      <div class="search-results" *ngIf="resultados.length > 0">
+        <div
+          class="search-item"
+          *ngFor="let item of resultados"
+          (click)="abrirResultado(item)"
+        >
+          {{ item.nombre }}
+        </div>
+      </div>
+
+      <!-- INDICADOR ESCUCHANDO -->
+      <div class="listening-indicator" *ngIf="escuchando">
+        <span class="pulse"></span>
+        Escuchando...
+      </div>
+
+    </div>
+
+  </div>
+
+  <div class="topbar-user">
+
+    <button class="dark-toggle" (click)="toggleDarkMode()" [title]="darkMode ? 'Modo claro' : 'Modo oscuro'">
+      <i class="bi" [ngClass]="darkMode ? 'bi-sun-fill' : 'bi-moon-fill'"></i>
+    </button>
+
+    <button class="fav-global-btn" (click)="togglePanelFavoritos()">
+      <i class="bi bi-star-fill"></i>
+    </button>
+
+    <div class="favorites-panel" *ngIf="mostrarFavoritos">
+      <h3>Favoritos</h3>
+      <button class="add-current-btn" (click)="agregarPaginaActual()">
+        <i class="bi bi-star-fill"></i>
+        Agregar esta página
+      </button>
+      <div class="favorite-item" *ngFor="let item of favoritos">
+        <div class="favorite-content" (click)="abrirFavorito(item)">
+          {{ item.nombre }}
+        </div>
+        <button class="remove-btn" (click)="quitarFavorito(item)">
+          <i class="bi bi-x-lg"></i>
+        </button>
+      </div>
+    </div>
+
+    <div class="user-menu" (click)="toggleUserMenu()">
+      <div class="user-avatar">
+        <img *ngIf="usuarioActivo?.imagen" [src]="usuarioActivo.imagen" class="avatar-foto">
+        <span *ngIf="!usuarioActivo?.imagen">{{ inicialUsuario }}</span>
+      </div>
+      <div class="user-info">
+        <strong>{{ usuarioActivo?.nombre || 'Usuario' }}</strong>
+        <small>{{ usuarioActivo?.tipo === 'A' ? 'Administrador' : 'Usuario interno' }}</small>
+      </div>
+      <i class="bi bi-chevron-down"></i>
+
+      <div class="user-dropdown" *ngIf="mostrarUserMenu">
+        <div class="dropdown-item" (click)="irAPerfil()">
+          <i class="bi bi-person"></i> Perfil
+        </div>
+        <div class="dropdown-item">
+          <i class="bi bi-gear"></i> Configuración
+        </div>
+        <div class="dropdown-item logout" (click)="cerrarSesion($event)">
+          <i class="bi bi-box-arrow-right"></i> Cerrar sesión
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+</header>

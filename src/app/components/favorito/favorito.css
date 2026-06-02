@@ -1,0 +1,16 @@
+.fav-btn{
+  border:none;
+  background:#f1f5f9;
+  border-radius:12px;
+  width:38px;
+  height:38px;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.fav-btn i{
+  color:#f59e0b;
+  font-size:18px;
+}

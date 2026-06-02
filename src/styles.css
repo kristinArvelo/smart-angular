@@ -1,0 +1,98 @@
+@import "bootstrap/dist/css/bootstrap.min.css";
+@import "bootstrap-icons/font/bootstrap-icons.css";
+
+/* ================================
+   FUENTE GLOBAL
+================================ */
+body {
+  font-family: 'Inter', Arial, sans-serif;
+  font-size: 13px;
+}
+
+/* ================================
+   VARIABLES MODO CLARO
+================================ */
+:root {
+  --bg-page:        #eef2f7;
+  --bg-white:       #ffffff;
+  --bg-card:        #ffffff;
+  --bg-input:       #ffffff;
+  --bg-hover:       #f1f5f9;
+  --bg-panel:       #f8fafc;
+
+  --border:         #e2e8f0;
+  --border-input:   #dbe2ea;
+
+  --text-primary:   #1d2433;
+  --text-secondary: #475569;
+  --text-muted:     #64748b;
+
+  --shadow:         0 10px 25px rgba(0,0,0,.08);
+  --shadow-lg:      0 20px 45px rgba(0,0,0,.15);
+
+  --accent:         #4f7cff;
+  --accent-soft:    #eef2ff;
+  --green:          #16a34a;
+  --green-soft:     #ecfdf5;
+  --orange-soft:    #fff7ed;
+  --orange:         #c2410c;
+
+  --icon-color:     #4f7cff;
+}
+
+/* ================================
+   VARIABLES MODO OSCURO
+   (igual al Node)
+================================ */
+body.dark {
+  --bg-page:        #0b1230;
+  --bg-white:       #0f1d4e;
+  --bg-card:        rgba(255,255,255,0.05);
+  --bg-input:       rgba(255,255,255,0.06);
+  --bg-hover:       rgba(255,255,255,0.08);
+  --bg-panel:       rgba(255,255,255,0.04);
+
+  --border:         rgba(255,255,255,0.06);
+  --border-input:   rgba(255,255,255,0.08);
+
+  --text-primary:   #ffffff;
+  --text-secondary: rgba(255,255,255,0.72);
+  --text-muted:     rgba(255,255,255,0.45);
+
+  --shadow:         0 10px 25px rgba(0,0,0,.4);
+  --shadow-lg:      0 20px 45px rgba(0,0,0,.5);
+
+  --accent:         #4f7cff;
+  --accent-soft:    rgba(79,124,255,0.15);
+  --green:          #22c55e;
+  --green-soft:     rgba(34,197,94,0.15);
+  --orange-soft:    rgba(249,115,22,0.15);
+  --orange:         #f97316;
+
+  --icon-color:     #ffffff;
+}
+
+/* ================================
+   BASE
+================================ */
+* {
+  transition: background-color .2s, border-color .2s, color .2s;
+}
+
+body {
+  background: var(--bg-page);
+  color: var(--text-primary);
+}
+
+/* Fondo degradado en modo oscuro igual al Node */
+body.dark {
+  background: linear-gradient(180deg, #0b1230 0%, #111b47 100%);
+  min-height: 100vh;
+}
+
+/* ================================
+   ICONOS GLOBALES
+================================ */
+.module-card i {
+  color: var(--icon-color) !important;
+}

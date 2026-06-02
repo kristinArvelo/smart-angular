@@ -1,0 +1,10 @@
+<button
+  class="fav-btn"
+  (click)="toggleFavorito($event)"
+  title="Agregar a favoritos"
+>
+  <i
+    class="bi"
+    [ngClass]="esFavorito ? 'bi-star-fill' : 'bi-star'"
+  ></i>
+</button>

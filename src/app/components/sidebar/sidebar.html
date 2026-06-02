@@ -1,0 +1,58 @@
+<aside
+  class="smart-sidebar"
+  [class.colapsado]="colapsado"
+>
+
+  <div class="sidebar-top">
+    <button class="toggle-btn" (click)="toggleSidebar()">
+      <i class="bi bi-list"></i>
+    </button>
+    <h2 *ngIf="!colapsado">SMART</h2>
+  </div>
+
+  <nav class="sidebar-menu">
+
+    <a routerLink="/dashboard" routerLinkActive="activo" [routerLinkActiveOptions]="{exact:true}">
+      <i class="bi bi-grid"></i>
+      <span *ngIf="!colapsado">Inicio</span>
+    </a>
+
+    <a (click)="irARecientes()">
+      <i class="bi bi-clock-history"></i>
+      <span *ngIf="!colapsado">Recientes</span>
+    </a>
+
+    <a routerLink="/modulo/2" routerLinkActive="activo">
+      <i class="bi bi-cash-stack"></i>
+      <span *ngIf="!colapsado">Finanzas</span>
+    </a>
+
+    <a
+      routerLink="/seguridad"
+      routerLinkActive="activo"
+      *ngIf="usuarioActivo?.tipo === 'A'"
+    >
+      <i class="bi bi-shield-lock"></i>
+      <span *ngIf="!colapsado">Seguridad</span>
+    </a>
+<a routerLink="/historial" routerLinkActive="activo" *ngIf="usuarioActivo?.tipo === 'A'">
+  <i class="bi bi-clock-history"></i>
+  <span *ngIf="!colapsado">Historial</span>
+</a>
+  </nav>
+
+  <div class="sidebar-spacer"></div>
+
+  <div class="sidebar-footer" *ngIf="!colapsado">
+    <div class="sidebar-user">
+      <div class="sidebar-avatar">
+        {{ usuarioActivo?.nombre?.charAt(0) || 'U' }}
+      </div>
+      <div class="sidebar-user-info">
+        <span class="sidebar-user-name">{{ usuarioActivo?.nombre || 'Usuario' }}</span>
+        <span class="sidebar-user-role">{{ usuarioActivo?.tipo === 'A' ? 'Administrador' : 'Usuario' }}</span>
+      </div>
+    </div>
+  </div>
+
+</aside>

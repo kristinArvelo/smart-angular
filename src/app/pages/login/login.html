@@ -1,0 +1,82 @@
+<div class="login-page">
+
+  <!-- FONDO ANIMADO -->
+  <div class="login-bg">
+    <div class="login-bg-image"></div>
+    <div class="login-bg-overlay"></div>
+    <div class="login-orb orb1"></div>
+    <div class="login-orb orb2"></div>
+    <div class="login-orb orb3"></div>
+  </div>
+
+  <!-- CARD CENTRAL -->
+  <div class="login-card">
+
+    <div class="login-logo">
+      <div class="login-logo-icon">
+        <i class="bi bi-grid-1x2-fill"></i>
+      </div>
+      <span>SMART</span>
+    </div>
+
+    <h2>Bienvenido</h2>
+    <p class="login-sub">Ingresa tus credenciales para acceder</p>
+
+    <!-- ERROR -->
+    <div class="login-error" *ngIf="errorMsg">
+      <i class="bi bi-exclamation-circle-fill"></i>
+      {{ errorMsg }}
+    </div>
+
+    <div class="login-form">
+
+      <div class="login-field">
+        <div class="login-input-wrap">
+          <i class="bi bi-person-fill"></i>
+          <input
+            type="text"
+            placeholder="Usuario"
+            [(ngModel)]="usuario_login"
+            (keyup.enter)="iniciarSesion()"
+          >
+        </div>
+      </div>
+
+      <div class="login-field">
+        <div class="login-input-wrap">
+          <i class="bi bi-lock-fill"></i>
+          <input
+            [type]="mostrarClave ? 'text' : 'password'"
+            placeholder="Contraseña"
+            [(ngModel)]="clave_hash"
+            (keyup.enter)="iniciarSesion()"
+          >
+          <button class="toggle-pass" (click)="mostrarClave = !mostrarClave">
+            <i class="bi" [ngClass]="mostrarClave ? 'bi-eye-slash-fill' : 'bi-eye-fill'"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="login-options">
+        <label class="login-remember">
+          <input type="checkbox" [(ngModel)]="recordarme">
+          <span>Recuérdame</span>
+        </label>
+      </div>
+
+      <button
+        class="login-btn"
+        (click)="iniciarSesion()"
+        [disabled]="cargando"
+      >
+        <i class="bi bi-login-spinner login-spinner bi-arrow-repeat" *ngIf="cargando"></i>
+        {{ cargando ? 'Ingresando...' : 'Ingresar' }}
+      </button>
+
+    </div>
+
+    <p class="login-footer">Sistema Smart &copy; {{ anio }}</p>
+
+  </div>
+
+</div>

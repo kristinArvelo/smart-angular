@@ -1,0 +1,122 @@
+<div class="smart-layout">
+  <app-sidebar></app-sidebar>
+
+  <main class="smart-main">
+    <app-topbar></app-topbar>
+
+    <div class="seg-container">
+
+      <!-- COLUMNA IZQUIERDA: USUARIOS -->
+      <aside class="seg-users-panel">
+        <div class="seg-panel-header">
+          <h2>Usuarios</h2>
+          <span class="seg-badge">{{ usuarios.length }}</span>
+        </div>
+
+        <div class="seg-search">
+          <i class="bi bi-search"></i>
+          <input
+            type="text"
+            placeholder="Buscar usuario..."
+            [(ngModel)]="busquedaUsuario"
+            (input)="filtrarUsuarios()"
+          >
+        </div>
+
+        <ul class="seg-user-list">
+          <li
+            *ngFor="let u of usuariosFiltrados"
+            class="seg-user-item"
+            [class.selected]="usuarioSeleccionado == u.id_usuario"
+            (click)="seleccionarUsuario(u)"
+          >
+            <div class="seg-user-avatar">{{ u.nombre.charAt(0) }}</div>
+            <div class="seg-user-info">
+              <span class="seg-user-name">{{ u.nombre }}</span>
+              <span class="seg-user-role">{{ u.rol || 'Usuario' }}</span>
+            </div>
+            <i class="bi bi-chevron-right seg-chevron"></i>
+          </li>
+
+          <li *ngIf="usuariosFiltrados.length === 0" class="seg-empty">
+            Sin resultados
+          </li>
+        </ul>
+      </aside>
+
+      <!-- COLUMNA DERECHA: PERMISOS -->
+      <section class="seg-perms-panel">
+
+        <div *ngIf="!usuarioSeleccionado" class="seg-placeholder">
+          <i class="bi bi-shield-lock"></i>
+          <p>Selecciona un usuario para gestionar sus permisos</p>
+        </div>
+
+        <ng-container *ngIf="usuarioSeleccionado">
+
+          <div class="seg-perms-header">
+            <div>
+              <h2>Permisos</h2>
+              <p class="seg-perms-sub">
+                {{ usuarioNombre }} —
+                <strong>{{ permisosActivos() }}</strong> de
+                <strong>{{ programasFiltrados.length }}</strong> activos
+              </p>
+            </div>
+
+            <div class="seg-perms-actions">
+              <button class="btn-secondary" (click)="seleccionarTodo()">
+                <i class="bi bi-check2-all"></i> Todo
+              </button>
+              <button class="btn-secondary" (click)="limpiarSeleccion()">
+                <i class="bi bi-x-lg"></i> Limpiar
+              </button>
+              <button class="btn-save" (click)="guardarPermisos()">
+                <i class="bi bi-floppy"></i> Guardar
+              </button>
+            </div>
+          </div>
+
+          <div class="seg-search">
+            <i class="bi bi-search"></i>
+            <input
+              type="text"
+              placeholder="Buscar permiso..."
+              [(ngModel)]="busqueda"
+              (input)="filtrarProgramas()"
+            >
+          </div>
+
+          <div class="seg-perms-grid">
+            <div
+              class="seg-perm-card"
+              *ngFor="let p of programasFiltrados; trackBy: trackByMenu"
+              [class.activo]="p.activo"
+              (click)="p.activo = !p.activo"
+            >
+              <div class="seg-perm-check">
+                <input
+                  type="checkbox"
+                  [(ngModel)]="p.activo"
+                  (click)="$event.stopPropagation()"
+                >
+              </div>
+              <div class="seg-perm-info">
+                <span class="seg-perm-name">{{ p.nombre }}</span>
+                <span class="seg-perm-type">{{ p.tipo }}</span>
+              </div>
+            </div>
+
+            <div *ngIf="programasFiltrados.length === 0" class="seg-empty">
+              Sin resultados
+            </div>
+          </div>
+
+        </ng-container>
+
+      </section>
+
+    </div>
+
+  </main>
+</div>
